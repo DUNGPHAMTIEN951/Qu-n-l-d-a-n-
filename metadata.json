@@ -1,0 +1,5 @@
+{
+  "name": "Hệ thống Cấp chứng nhận Chuẩn đầu ra",
+  "description": "Một ứng dụng web để quản lý và tự động hóa quy trình đăng ký và cấp chứng nhận chuẩn đầu ra ngoại ngữ cho sinh viên.",
+  "requestFramePermissions": []
+}
