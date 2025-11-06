@@ -1,34 +1,16 @@
-
 import React, { useState, useEffect, useCallback } from 'react';
-import { User, Role, Student, Application, ApplicationStatus, Staff, CertificationSchedule } from './types';
+import { User, Role, Student, Application, Staff } from './types';
 import { api } from './services/mockApi';
-import LoginPage from './pages/LoginPage';
+import AuthPage from './pages/AuthPage';
 import MainLayout from './components/layouts/MainLayout';
 import StudentDashboard from './pages/student/StudentDashboard';
 import StudentApplications from './pages/student/StudentApplications';
+import StudentProfile from './pages/student/StudentProfile';
 import StaffDashboard from './pages/staff/StaffDashboard';
 import StaffReview from './pages/staff/StaffReview';
 import StaffSchedule from './pages/staff/StaffSchedule';
-
-// Mock student profile page
-const StudentProfile: React.FC<{ student: Student }> = ({ student }) => (
-    <div className="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto">
-        <h3 className="text-xl font-semibold text-gray-800 border-b pb-4 mb-4">Thông tin cá nhân</h3>
-        <div className="space-y-4">
-            <div><label className="font-bold">Họ tên:</label> {student.name}</div>
-            <div><label className="font-bold">MSSV:</label> {student.studentId}</div>
-            <div><label className="font-bold">Lớp:</label> {student.class}</div>
-            <div><label className="font-bold">Email:</label> {student.email}</div>
-            <div><label className="font-bold">Số điện thoại:</label> {student.phone}</div>
-            <button className="mt-4 bg-brand-secondary text-white font-bold py-2 px-4 rounded-lg">Chỉnh sửa</button>
-        </div>
-    </div>
-);
-
-// Mock staff data management and report pages
-const StaffDataManagement: React.FC = () => <div className="bg-white p-6 rounded-lg shadow-md">Chức năng Quản lý dữ liệu đang được phát triển.</div>;
-const StaffReports: React.FC = () => <div className="bg-white p-6 rounded-lg shadow-md">Chức năng Xuất báo cáo đang được phát triển.</div>;
-
+import StaffDataManagement from './pages/staff/StaffDataManagement';
+import StaffReports from './pages/staff/StaffReports';
 
 const App: React.FC = () => {
     const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -88,15 +70,15 @@ const App: React.FC = () => {
         }
     };
     
-    const handleApprove = async (appId: string) => {
+    const handleApprove = useCallback(async (appId: string) => {
         await api.approveApplication(appId);
         await fetchStaffData();
-    };
+    }, [fetchStaffData]);
 
-    const handleReject = async (appId: string, reason: string) => {
+    const handleReject = useCallback(async (appId: string, reason: string) => {
         await api.rejectApplication(appId, reason);
         await fetchStaffData();
-    };
+    }, [fetchStaffData]);
 
 
     const renderContent = () => {
@@ -130,7 +112,7 @@ const App: React.FC = () => {
                 case 'data':
                     return <StaffDataManagement />;
                 case 'reports':
-                    return <StaffReports />;
+                    return <StaffReports applications={allApplications} />;
                 default:
                     return <StaffDashboard staff={staff} applications={allApplications} setActiveView={setActiveView}/>;
             }
@@ -139,7 +121,7 @@ const App: React.FC = () => {
     };
 
     if (!currentUser) {
-        return <LoginPage onLogin={handleLogin} />;
+        return <AuthPage onLogin={handleLogin} />;
     }
 
     return (
@@ -150,4 +132,3 @@ const App: React.FC = () => {
 };
 
 export default App;
-   

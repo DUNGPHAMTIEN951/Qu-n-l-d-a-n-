@@ -46,6 +46,10 @@ export interface ExamResult {
     examDate: string;
 }
 
+export interface ExamResultWithStudentName extends ExamResult {
+    studentName: string;
+}
+
 export interface CertificationSchedule {
     id: string;
     date: string;
@@ -53,4 +57,3 @@ export interface CertificationSchedule {
     location: string;
     notes: string;
 }
-   

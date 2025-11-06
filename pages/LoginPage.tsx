@@ -1,11 +1,12 @@
-
 import React, { useState } from 'react';
 
 interface LoginPageProps {
   onLogin: (username: string, pass: string) => Promise<boolean>;
+  onShowSso: () => void;
+  onShowForgotPassword: () => void;
 }
 
-const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
+const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onShowSso, onShowForgotPassword }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -27,7 +28,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
       <div className="max-w-md w-full bg-white rounded-xl shadow-2xl overflow-hidden">
         <div className="px-8 py-10">
           <div className="text-center mb-8">
-             <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Logo_HUMG.png" alt="HUMG Logo" className="w-20 h-20 mx-auto mb-4" />
+             <img src="https://i.pinimg.com/originals/af/c0/8f/afc08f682827de2bc682d262448ade00.png" alt="HUMG Logo" className="w-20 h-20 mx-auto mb-4" />
             <h1 className="text-3xl font-bold text-brand-primary">Hệ thống Cấp chứng nhận CĐR</h1>
             <p className="text-gray-500 mt-2">Trường Đại học Mỏ - Địa chất</p>
           </div>
@@ -60,9 +61,13 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 className="shadow-sm appearance-none border rounded w-full py-3 px-4 text-gray-700 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-brand-accent"
                 required
               />
-              <a href="#" className="inline-block align-baseline font-bold text-sm text-brand-secondary hover:text-brand-primary">
+              <button
+                type="button"
+                onClick={onShowForgotPassword}
+                className="inline-block align-baseline font-bold text-sm text-brand-secondary hover:text-brand-primary"
+              >
                 Quên mật khẩu?
-              </a>
+              </button>
             </div>
             {error && <p className="bg-red-100 text-red-700 p-3 rounded mb-4 text-center">{error}</p>}
             <div className="flex flex-col space-y-4">
@@ -80,9 +85,10 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               </div>
               <button
                 type="button"
+                onClick={onShowSso}
                 className="bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300 flex items-center justify-center"
               >
-                <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Logo_HUMG.png" alt="HUMG SSO" className="w-6 h-6 mr-2"/>
+                <img src="https://i.pinimg.com/originals/af/c0/8f/afc08f682827de2bc682d262448ade00.png" alt="HUMG SSO" className="w-6 h-6 mr-2"/>
                 Đăng nhập bằng Email HUMG (SSO)
               </button>
             </div>
@@ -94,4 +100,3 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 };
 
 export default LoginPage;
-   
